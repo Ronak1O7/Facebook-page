@@ -156,7 +156,7 @@ function addToCartFromCard(btnElement) {
 
     const imgEl = card.querySelector('img');
     const titleEl = card.querySelector('h3');
-    const priceEl = card.querySelector('.font-bold.text-lg');
+    const priceEl = card.querySelector('span.text-lg.font-bold.text-white.ml-2');
 
     const img = imgEl ? imgEl.src : '';
     const title = titleEl ? titleEl.textContent.trim() : 'Product';
@@ -219,8 +219,8 @@ function filterProducts() {
 
     const cards = document.querySelectorAll('#view-home section > .group');
     cards.forEach(card => {
-        const title = card.querySelector('h3');
-        if (title && title.textContent.toLowerCase().includes(filter)) {
+        const cardText = card.textContent.toLowerCase();
+        if (cardText.includes(filter)) {
             card.style.display = "";
         } else {
             card.style.display = "none";
@@ -255,4 +255,83 @@ function toggleAddProductModal() {
             modal.classList.add('hidden');
         }, 300);
     }
+}
+
+function addNewProductMockup() {
+    const titleInput = document.querySelector('#add-product-modal input[type="text"]');
+    const priceInput = document.querySelector('#add-product-modal input[type="number"]');
+
+    const title = titleInput.value || "New Premium Asset";
+    const price = priceInput.value || "19";
+
+    // Create new card HTML
+    const newCard = document.createElement('div');
+    newCard.className = "product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5";
+    newCard.setAttribute('onclick', 'showProductDetails(this)');
+
+    newCard.innerHTML = `
+        <div class="relative aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=600&auto=format&fit=crop" alt="New Product" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+
+            <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300 flex flex-col gap-2">
+                <button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-white/10 transition-colors border border-white/10" onclick="event.stopPropagation(); toggleHeart(this.querySelector('i'))">
+                    <i class="ri-heart-line"></i>
+                </button>
+                <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-cyan transition-colors border border-white/20 hover:border-transparent" onclick="event.stopPropagation(); addToCartFromCard(this)">
+                    <i class="ri-shopping-cart-2-line"></i>
+                </button>
+            </div>
+
+            <div class="absolute top-4 left-4">
+                <span class="bg-accent-purple/80 backdrop-blur-sm text-xs font-bold px-3 py-1.5 rounded-full border border-white/10 uppercase tracking-wider text-white">New</span>
+            </div>
+        </div>
+        <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="text-lg font-bold text-white group-hover:text-accent-purple transition-colors line-clamp-1">${escapeHtml(title)}</h3>
+                <span class="text-lg font-bold text-white ml-2">$${escapeHtml(price)}</span>
+            </div>
+            <div class="flex gap-2">
+                <span class="text-xs text-gray-500 bg-dark-900 px-2 py-1 rounded-md">Asset</span>
+            </div>
+        </div>
+    `;
+
+    // Prepend to grid
+    const grid = document.querySelector('#product-grid');
+    if (grid) {
+        grid.insertBefore(newCard, grid.firstChild);
+    }
+
+    // Also add to Admin table for visual feedback
+    const tbody = document.querySelector('#view-admin tbody');
+    if (tbody) {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-white/5 transition-colors";
+        tr.innerHTML = `
+            <td class="px-6 py-4 flex items-center gap-3">
+                <div class="w-10 h-10 rounded overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover">
+                </div>
+                <span class="font-medium text-white">${escapeHtml(title)}</span>
+            </td>
+            <td class="px-6 py-4 text-white">$${escapeHtml(price)}.00</td>
+            <td class="px-6 py-4 text-gray-400">0</td>
+            <td class="px-6 py-4"><span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">Active</span></td>
+            <td class="px-6 py-4 text-right">
+                <button class="text-gray-400 hover:text-white transition-colors p-2"><i class="ri-edit-line"></i></button>
+                <button class="text-gray-400 hover:text-red-400 transition-colors p-2"><i class="ri-delete-bin-line"></i></button>
+            </td>
+        `;
+        tbody.insertBefore(tr, tbody.firstChild);
+    }
+
+    // Close modal and show success
+    toggleAddProductModal();
+    alert("Product successfully added to the store!");
+
+    // Reset form
+    titleInput.value = '';
+    priceInput.value = '';
 }

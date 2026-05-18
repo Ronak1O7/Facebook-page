@@ -71,7 +71,7 @@
                     <button class="text-gray-400 hover:text-accent-cyan transition-colors" aria-label="Search" onclick="showView('home'); setTimeout(() => document.getElementById('search-input').focus(), 100); window.scrollTo(0, 0);">
                         <i class="ri-search-line text-xl"></i>
                     </button>
-                    <button class="text-gray-400 hover:text-red-400 transition-colors relative" aria-label="Wishlist">
+                    <button class="text-gray-400 hover:text-red-400 transition-colors relative" aria-label="Wishlist" onclick="toggleHeart(this.querySelector('i'))">
                         <i class="ri-heart-line text-xl"></i>
                     </button>
                     <button class="text-gray-400 hover:text-accent-purple transition-colors relative" aria-label="Cart" onclick="toggleCart()">
@@ -110,8 +110,8 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-300">
-                        <button class="bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-medium px-8 py-4 rounded-full transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] flex items-center justify-center gap-2 group">
-                            Explore Marketplace
+                        <button class="bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-medium px-8 py-4 rounded-full transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] flex items-center justify-center gap-2 group" onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})">
+                            Explore Products
                             <i class="ri-arrow-right-line group-hover:translate-x-1 transition-transform"></i>
                         </button>
 
@@ -127,7 +127,7 @@
                 </section>
 
                 <!-- Search & Filters -->
-                <section class="max-w-7xl mx-auto mb-12 z-20 relative">
+                <section id="products-section" class="max-w-7xl mx-auto mb-12 z-20 relative">
                     <div class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row gap-4 items-center justify-between animate-fade-in-up animation-delay-300">
                         <!-- Search Bar -->
                         <div class="relative w-full md:w-96">
@@ -137,10 +137,10 @@
 
                         <!-- Categories/Pills -->
                         <div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
-                            <button class="px-5 py-2 rounded-full bg-white text-dark-900 font-semibold text-sm whitespace-nowrap hover:scale-105 transition-transform">All Items</button>
-                            <button class="px-5 py-2 rounded-full bg-dark-800 border border-white/5 text-gray-300 hover:text-white hover:border-white/20 text-sm whitespace-nowrap transition-all">UI Kits</button>
-                            <button class="px-5 py-2 rounded-full bg-dark-800 border border-white/5 text-gray-300 hover:text-white hover:border-white/20 text-sm whitespace-nowrap transition-all">Typography</button>
-                            <button class="px-5 py-2 rounded-full bg-dark-800 border border-white/5 text-gray-300 hover:text-white hover:border-white/20 text-sm whitespace-nowrap transition-all">3D Assets</button>
+                            <button onclick="document.getElementById('search-input').value=''; filterProducts();" class="px-5 py-2 rounded-full bg-white text-dark-900 font-semibold text-sm whitespace-nowrap hover:scale-105 transition-transform">All Items</button>
+                            <button onclick="document.getElementById('search-input').value='UI Kits'; filterProducts();" class="px-5 py-2 rounded-full bg-dark-800 border border-white/5 text-gray-300 hover:text-white hover:border-white/20 text-sm whitespace-nowrap transition-all">UI Kits</button>
+                            <button onclick="document.getElementById('search-input').value='Typography'; filterProducts();" class="px-5 py-2 rounded-full bg-dark-800 border border-white/5 text-gray-300 hover:text-white hover:border-white/20 text-sm whitespace-nowrap transition-all">Typography</button>
+                            <button onclick="document.getElementById('search-input').value='3D Assets'; filterProducts();" class="px-5 py-2 rounded-full bg-dark-800 border border-white/5 text-gray-300 hover:text-white hover:border-white/20 text-sm whitespace-nowrap transition-all">3D Assets</button>
                             <button class="px-5 py-2 rounded-full bg-dark-800 border border-white/5 text-gray-300 hover:text-white hover:border-white/20 text-sm whitespace-nowrap transition-all flex items-center gap-2">
                                 <i class="ri-filter-3-line"></i> Filters
                             </button>
@@ -149,7 +149,7 @@
                 </section>
 
                 <!-- Product Grid (Masonry) -->
-                <section class="max-w-7xl mx-auto columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6 pb-20 z-10 relative">
+                <section id="product-grid" class="max-w-7xl mx-auto columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6 pb-20 z-10 relative">
 
                     <!-- Card 1 -->
                     <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showProductDetails(this)">
@@ -509,7 +509,7 @@
             </button>
             <h2 class="text-2xl font-bold mb-6">Add New Product</h2>
 
-            <form onsubmit="event.preventDefault(); alert('In a full full-stack application, this form would send data to the backend database via a POST request.'); toggleAddProductModal();" class="space-y-6">
+            <form onsubmit="event.preventDefault();" class="space-y-6">
                 <div>
                     <label class="block text-sm text-gray-400 mb-2">Product Title</label>
                     <input type="text" class="w-full bg-dark-900 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-accent-purple" placeholder="e.g., Abstract 3D Shapes">
@@ -535,7 +535,7 @@
                         <p class="text-gray-400">Drag and drop your ZIP files here</p>
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                <button type="button" onclick="addNewProductMockup()" class="w-full bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                     Save Product
                 </button>
             </form>
