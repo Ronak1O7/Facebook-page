@@ -63,12 +63,12 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#" class="text-gray-300 hover:text-white font-medium transition-colors relative nav-link">Marketplace</a>
                     <a href="#" class="text-gray-300 hover:text-white font-medium transition-colors relative nav-link">Bundles</a>
-                    <a href="#" class="text-gray-300 hover:text-white font-medium transition-colors relative nav-link">Creators</a>
+
                 </div>
 
                 <!-- Icons & Actions -->
                 <div class="flex items-center space-x-5">
-                    <button class="text-gray-400 hover:text-accent-cyan transition-colors" aria-label="Search">
+                    <button class="text-gray-400 hover:text-accent-cyan transition-colors" aria-label="Search" onclick="showView('home'); setTimeout(() => document.getElementById('search-input').focus(), 100); window.scrollTo(0, 0);">
                         <i class="ri-search-line text-xl"></i>
                     </button>
                     <button class="text-gray-400 hover:text-red-400 transition-colors relative" aria-label="Wishlist">
@@ -76,12 +76,12 @@
                     </button>
                     <button class="text-gray-400 hover:text-accent-purple transition-colors relative" aria-label="Cart" onclick="toggleCart()">
                         <i class="ri-shopping-bag-line text-xl"></i>
-                        <span class="absolute -top-1 -right-1 bg-accent-purple text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center text-white">2</span>
+                        <span id="nav-cart-badge" class="absolute -top-1 -right-1 bg-accent-purple text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center text-white hidden">0</span>
                     </button>
-                    <button class="hidden sm:flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-2 transition-all duration-300 hover:border-accent-purple/50" onclick="showView('dashboard')">
-                        <img src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff" alt="Profile" class="w-6 h-6 rounded-full">
-                        <span class="text-sm font-medium">Dashboard</span>
+                    <button class="hidden sm:flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-2 transition-all duration-300 hover:border-accent-purple/50 ml-4" onclick="showView('admin'); window.scrollTo(0,0);">
+                        <i class="ri-dashboard-line"></i> Admin Panel
                     </button>
+
                 </div>
             </div>
         </nav>
@@ -106,7 +106,7 @@
                     </h1>
 
                     <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl font-light animate-fade-in-up animation-delay-200">
-                        A high-end digital art and creator marketplace designed for modern internet creators. Discover stunning T-shirt bundles, PNG graphics, and UI kits.
+                        A high-end digital art studio. Discover stunning T-shirt bundles, PNG graphics, and UI kits. Discover stunning T-shirt bundles, PNG graphics, and UI kits.
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-300">
@@ -114,9 +114,7 @@
                             Explore Marketplace
                             <i class="ri-arrow-right-line group-hover:translate-x-1 transition-transform"></i>
                         </button>
-                        <button class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium px-8 py-4 rounded-full transition-all backdrop-blur-sm">
-                            Become a Creator
-                        </button>
+
                     </div>
 
                     <!-- Floating Decorative Elements -->
@@ -134,7 +132,7 @@
                         <!-- Search Bar -->
                         <div class="relative w-full md:w-96">
                             <i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                            <input type="text" placeholder="Search for bundles, creators, tags..." class="w-full bg-dark-900/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all">
+                            <input type="text" placeholder="Search for bundles, tags..." id="search-input" onkeyup="filterProducts()" class="w-full bg-dark-900/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all">
                         </div>
 
                         <!-- Categories/Pills -->
@@ -154,7 +152,7 @@
                 <section class="max-w-7xl mx-auto columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6 pb-20 z-10 relative">
 
                     <!-- Card 1 -->
-                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showView('product')">
+                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showProductDetails(this)">
                         <div class="relative aspect-[4/5] overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=600&auto=format&fit=crop" alt="Abstract 3D Shapes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
@@ -162,11 +160,12 @@
                             <!-- Overlay Actions -->
                             <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300 flex flex-col gap-2">
                                 <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-purple transition-colors border border-white/20 hover:border-transparent">
-                                    <i class="ri-heart-line"></i>
+                                    <i class="ri-heart-line" onclick="event.stopPropagation(); toggleHeart(this)"></i>
                                 </button>
-                                <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-cyan transition-colors border border-white/20 hover:border-transparent">
+                                <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-cyan transition-colors border border-white/20 hover:border-transparent" onclick="event.stopPropagation(); addToCartFromCard(this)">
                                     <i class="ri-shopping-cart-2-line"></i>
                                 </button>
+
                             </div>
 
                             <!-- Badges -->
@@ -180,10 +179,6 @@
                                 <h3 class="text-lg font-bold text-white group-hover:text-accent-purple transition-colors line-clamp-1">Abstract 3D Shape Pack Vol.1</h3>
                                 <span class="text-lg font-bold text-white ml-2">$24</span>
                             </div>
-                            <div class="flex items-center gap-2 mb-4">
-                                <img src="https://ui-avatars.com/api/?name=DesignStudio&background=random" alt="Creator" class="w-5 h-5 rounded-full">
-                                <span class="text-sm text-gray-400">DesignStudio</span>
-                            </div>
                             <div class="flex gap-2">
                                 <span class="text-xs text-gray-500 bg-dark-900 px-2 py-1 rounded-md">3D</span>
                                 <span class="text-xs text-gray-500 bg-dark-900 px-2 py-1 rounded-md">Blender</span>
@@ -192,14 +187,17 @@
                     </div>
 
                     <!-- Card 2 (Taller) -->
-                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showView('product')">
+                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showProductDetails(this)">
                         <div class="relative aspect-[3/4] overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=600&auto=format&fit=crop" alt="Branding Mockup" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
 
                             <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300 flex flex-col gap-2">
                                 <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-purple transition-colors border border-white/20 hover:border-transparent">
-                                    <i class="ri-heart-fill text-red-500"></i>
+                                    <i class="ri-heart-line" onclick="event.stopPropagation(); toggleHeart(this)"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-cyan transition-colors border border-white/20 hover:border-transparent" onclick="event.stopPropagation(); addToCartFromCard(this)">
+                                    <i class="ri-shopping-cart-2-line"></i>
                                 </button>
                             </div>
                         </div>
@@ -208,22 +206,21 @@
                                 <h3 class="text-lg font-bold text-white group-hover:text-accent-purple transition-colors line-clamp-1">Minimalist Branding Mockups</h3>
                                 <span class="text-lg font-bold text-white ml-2">$39</span>
                             </div>
-                            <div class="flex items-center gap-2 mb-4">
-                                <img src="https://ui-avatars.com/api/?name=MockupMasta&background=random" alt="Creator" class="w-5 h-5 rounded-full">
-                                <span class="text-sm text-gray-400">MockupMasta</span>
-                            </div>
                         </div>
                     </div>
 
                     <!-- Card 3 (Shorter) -->
-                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showView('product')">
+                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showProductDetails(this)">
                         <div class="relative aspect-[4/3] overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=600&auto=format&fit=crop" alt="Typography" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
 
                             <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300 flex flex-col gap-2">
                                 <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-purple transition-colors border border-white/20 hover:border-transparent">
-                                    <i class="ri-heart-line"></i>
+                                    <i class="ri-heart-line" onclick="event.stopPropagation(); toggleHeart(this)"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-cyan transition-colors border border-white/20 hover:border-transparent" onclick="event.stopPropagation(); addToCartFromCard(this)">
+                                    <i class="ri-shopping-cart-2-line"></i>
                                 </button>
                             </div>
                             <div class="absolute top-4 left-4">
@@ -235,21 +232,20 @@
                                 <h3 class="text-lg font-bold text-white group-hover:text-accent-purple transition-colors line-clamp-1">Neon Grotesk Font Family</h3>
                                 <span class="text-lg font-bold text-white ml-2">$15</span>
                             </div>
-                            <div class="flex items-center gap-2 mb-4">
-                                <img src="https://ui-avatars.com/api/?name=TypeFoundry&background=random" alt="Creator" class="w-5 h-5 rounded-full">
-                                <span class="text-sm text-gray-400">TypeFoundry</span>
-                            </div>
                         </div>
                     </div>
 
                     <!-- Card 4 -->
-                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showView('product')">
+                    <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showProductDetails(this)">
                         <div class="relative aspect-square overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1614850715649-1d0106293cb1?q=80&w=600&auto=format&fit=crop" alt="Gradient Backgrounds" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
                              <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300 flex flex-col gap-2">
                                 <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-purple transition-colors border border-white/20 hover:border-transparent">
-                                    <i class="ri-heart-line"></i>
+                                    <i class="ri-heart-line" onclick="event.stopPropagation(); toggleHeart(this)"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-cyan transition-colors border border-white/20 hover:border-transparent" onclick="event.stopPropagation(); addToCartFromCard(this)">
+                                    <i class="ri-shopping-cart-2-line"></i>
                                 </button>
                             </div>
                         </div>
@@ -258,22 +254,21 @@
                                 <h3 class="text-lg font-bold text-white group-hover:text-accent-purple transition-colors line-clamp-1">Holographic Gradients</h3>
                                 <span class="text-lg font-bold text-white ml-2">$12</span>
                             </div>
-                            <div class="flex items-center gap-2 mb-4">
-                                <img src="https://ui-avatars.com/api/?name=ColorLab&background=random" alt="Creator" class="w-5 h-5 rounded-full">
-                                <span class="text-sm text-gray-400">ColorLab</span>
-                            </div>
                         </div>
                     </div>
 
                     <!-- Card 5 -->
-                     <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showView('product')">
+                     <div class="product-card break-inside-avoid relative group hover-lift cursor-pointer rounded-2xl overflow-hidden bg-dark-800 border border-white/5" onclick="showProductDetails(this)">
                         <div class="relative aspect-[4/5] overflow-hidden">
                             <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?q=80&w=600&auto=format&fit=crop" alt="Vector Art" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
 
                             <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300 flex flex-col gap-2">
                                 <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-purple transition-colors border border-white/20 hover:border-transparent">
-                                    <i class="ri-heart-line"></i>
+                                    <i class="ri-heart-line" onclick="event.stopPropagation(); toggleHeart(this)"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-accent-cyan transition-colors border border-white/20 hover:border-transparent" onclick="event.stopPropagation(); addToCartFromCard(this)">
+                                    <i class="ri-shopping-cart-2-line"></i>
                                 </button>
                             </div>
                         </div>
@@ -282,17 +277,116 @@
                                 <h3 class="text-lg font-bold text-white group-hover:text-accent-purple transition-colors line-clamp-1">Retro Vector Illustrations</h3>
                                 <span class="text-lg font-bold text-white ml-2">$18</span>
                             </div>
-                            <div class="flex items-center gap-2 mb-4">
-                                <img src="https://ui-avatars.com/api/?name=ArtVandelay&background=random" alt="Creator" class="w-5 h-5 rounded-full">
-                                <span class="text-sm text-gray-400">ArtVandelay</span>
-                            </div>
                         </div>
                     </div>
 
                 </section>
             </div>
 
-            <!-- Other Views Placeholder -->
+
+            <!-- Admin Panel View -->
+            <div id="view-admin" class="view hidden">
+                <div class="max-w-7xl mx-auto py-10">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                        <div>
+                            <button class="mb-4 text-gray-400 hover:text-white flex items-center gap-2 transition-colors" onclick="showView('home')">
+                                <i class="ri-arrow-left-line"></i> Back to Products
+                            </button>
+                            <h1 class="text-3xl font-bold">Admin Dashboard</h1>
+                            <p class="text-gray-400">Manage your exclusive digital assets and track sales.</p>
+                        </div>
+                        <button class="bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-medium px-6 py-3 rounded-xl transition-all hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center gap-2" onclick="toggleAddProductModal()">
+                            <i class="ri-add-line"></i> Add New Product
+                        </button>
+                    </div>
+
+                    <!-- Analytics Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-purple/20 text-accent-purple flex items-center justify-center text-2xl">
+                                <i class="ri-money-dollar-circle-line"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">Total Revenue</p>
+                                <h3 class="text-2xl font-bold">$42,450</h3>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent-cyan/20 text-accent-cyan flex items-center justify-center text-2xl">
+                                <i class="ri-download-2-line"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">Total Downloads</p>
+                                <h3 class="text-2xl font-bold">8,204</h3>
+                            </div>
+                        </div>
+                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center text-2xl">
+                                <i class="ri-user-star-line"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">Active Customers</p>
+                                <h3 class="text-2xl font-bold">1,240</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl overflow-hidden">
+                        <div class="p-6 border-b border-white/10 flex justify-between items-center">
+                            <h2 class="text-xl font-bold">Your Products</h2>
+                            <div class="relative">
+                                <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" placeholder="Search products..." class="bg-dark-900 border border-white/10 rounded-lg py-2 pl-10 pr-4 text-sm text-white focus:outline-none focus:border-accent-purple">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-dark-900/50 text-gray-400 text-sm">
+                                    <tr>
+                                        <th class="px-6 py-4 font-medium">Product Name</th>
+                                        <th class="px-6 py-4 font-medium">Price</th>
+                                        <th class="px-6 py-4 font-medium">Sales</th>
+                                        <th class="px-6 py-4 font-medium">Status</th>
+                                        <th class="px-6 py-4 font-medium text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/5">
+                                    <tr class="hover:bg-white/5 transition-colors">
+                                        <td class="px-6 py-4 flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover">
+                                            </div>
+                                            <span class="font-medium text-white">Abstract 3D Shape Pack Vol.1</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-white">$24.00</td>
+                                        <td class="px-6 py-4 text-gray-400">342</td>
+                                        <td class="px-6 py-4"><span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">Active</span></td>
+                                        <td class="px-6 py-4 text-right">
+                                            <button class="text-gray-400 hover:text-white transition-colors p-2"><i class="ri-edit-line"></i></button>
+                                            <button class="text-gray-400 hover:text-red-400 transition-colors p-2"><i class="ri-delete-bin-line"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-white/5 transition-colors">
+                                        <td class="px-6 py-4 flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover">
+                                            </div>
+                                            <span class="font-medium text-white">Neon Grotesk Font Family</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-white">$15.00</td>
+                                        <td class="px-6 py-4 text-gray-400">891</td>
+                                        <td class="px-6 py-4"><span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">Active</span></td>
+                                        <td class="px-6 py-4 text-right">
+                                            <button class="text-gray-400 hover:text-white transition-colors p-2"><i class="ri-edit-line"></i></button>
+                                            <button class="text-gray-400 hover:text-red-400 transition-colors p-2"><i class="ri-delete-bin-line"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div id="view-product" class="view hidden">
                 <div class="max-w-7xl mx-auto py-10">
                     <button class="mb-8 text-gray-400 hover:text-white flex items-center gap-2 transition-colors" onclick="showView('home')">
@@ -342,13 +436,6 @@
                                 <div class="flex justify-between items-start mb-4">
                                     <h1 class="text-2xl font-bold">Abstract 3D Shape Pack Vol.1</h1>
                                 </div>
-                                <div class="flex items-center gap-3 mb-6 pb-6 border-b border-white/10">
-                                    <img src="https://ui-avatars.com/api/?name=DesignStudio&background=random" alt="Creator" class="w-10 h-10 rounded-full">
-                                    <div>
-                                        <p class="text-sm text-gray-400">Created by</p>
-                                        <p class="font-medium text-white">DesignStudio</p>
-                                    </div>
-                                </div>
 
                                 <div class="mb-6">
                                     <div class="text-4xl font-bold mb-2">$24<span class="text-lg text-gray-500 font-normal ml-1">.00</span></div>
@@ -356,10 +443,10 @@
                                 </div>
 
                                 <div class="space-y-4 mb-8">
-                                    <button class="w-full bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center gap-2 transform active:scale-95">
+                                    <button class="w-full bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center gap-2 transform active:scale-95" onclick="addToCartFromDetails()">
                                         <i class="ri-flashlight-line"></i> Buy Now
                                     </button>
-                                    <button class="w-full bg-dark-800 hover:bg-dark-700 border border-white/10 text-white font-medium py-4 rounded-xl transition-all flex items-center justify-center gap-2 transform active:scale-95">
+                                    <button class="w-full bg-dark-800 hover:bg-dark-700 border border-white/10 text-white font-medium py-4 rounded-xl transition-all flex items-center justify-center gap-2 transform active:scale-95" onclick="addToCartFromDetails()">
                                         <i class="ri-shopping-cart-line"></i> Add to Cart
                                     </button>
                                 </div>
@@ -384,121 +471,6 @@
                 </div>
             </div>
 
-            <div id="view-dashboard" class="view hidden">
-                <div class="max-w-7xl mx-auto">
-                    <!-- Dashboard Header -->
-                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-                        <div>
-                            <button class="mb-4 text-gray-400 hover:text-white flex items-center gap-2 transition-colors" onclick="showView('home')">
-                                <i class="ri-arrow-left-line"></i> Back to Marketplace
-                            </button>
-                            <h1 class="text-3xl font-bold">Creator Dashboard</h1>
-                            <p class="text-gray-400">Manage your products and track your earnings.</p>
-                        </div>
-                        <button class="bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-medium px-6 py-3 rounded-xl transition-all hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center gap-2">
-                            <i class="ri-add-line"></i> Upload Product
-                        </button>
-                    </div>
-
-                    <!-- Analytics Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-accent-purple/20 text-accent-purple flex items-center justify-center text-2xl">
-                                <i class="ri-money-dollar-circle-line"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-400 text-sm">Total Earnings</p>
-                                <h3 class="text-2xl font-bold">$12,450</h3>
-                            </div>
-                        </div>
-                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-accent-cyan/20 text-accent-cyan flex items-center justify-center text-2xl">
-                                <i class="ri-download-2-line"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-400 text-sm">Total Downloads</p>
-                                <h3 class="text-2xl font-bold">3,204</h3>
-                            </div>
-                        </div>
-                        <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center text-2xl">
-                                <i class="ri-star-line"></i>
-                            </div>
-                            <div>
-                                <p class="text-gray-400 text-sm">Average Rating</p>
-                                <h3 class="text-2xl font-bold">4.9/5</h3>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        <!-- Left: Main Chart Area Placeholder -->
-                        <div class="lg:col-span-2 glass-panel p-6 rounded-2xl min-h-[400px] flex flex-col">
-                            <div class="flex justify-between items-center mb-6">
-                                <h3 class="text-xl font-bold">Earnings Overview</h3>
-                                <select class="bg-dark-900 border border-white/10 rounded-lg px-3 py-1 text-sm text-gray-300 focus:outline-none focus:border-accent-purple">
-                                    <option>This Month</option>
-                                    <option>Last Month</option>
-                                    <option>This Year</option>
-                                </select>
-                            </div>
-                            <div class="flex-grow flex items-center justify-center bg-dark-900/50 rounded-xl border border-dashed border-white/10">
-                                <div class="text-center text-gray-500">
-                                    <i class="ri-bar-chart-2-line text-4xl mb-2"></i>
-                                    <p>Chart Visualization Area</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right: Recent Sales -->
-                        <div class="glass-panel p-6 rounded-2xl">
-                            <h3 class="text-xl font-bold mb-6">Recent Sales</h3>
-                            <div class="space-y-4">
-                                <div class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl transition-colors cursor-pointer">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-lg bg-dark-800 overflow-hidden">
-                                            <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-sm">Abstract 3D Pack</p>
-                                            <p class="text-xs text-gray-400">2 mins ago</p>
-                                        </div>
-                                    </div>
-                                    <span class="font-bold text-accent-cyan">+$24</span>
-                                </div>
-
-                                <div class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl transition-colors cursor-pointer">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-lg bg-dark-800 overflow-hidden">
-                                            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-sm">Neon Grotesk Font</p>
-                                            <p class="text-xs text-gray-400">1 hour ago</p>
-                                        </div>
-                                    </div>
-                                    <span class="font-bold text-accent-cyan">+$15</span>
-                                </div>
-
-                                <div class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl transition-colors cursor-pointer">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-10 h-10 rounded-lg bg-dark-800 overflow-hidden">
-                                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover">
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-sm">Branding Mockups</p>
-                                            <p class="text-xs text-gray-400">3 hours ago</p>
-                                        </div>
-                                    </div>
-                                    <span class="font-bold text-accent-cyan">+$39</span>
-                                </div>
-                            </div>
-                            <button class="w-full mt-6 text-sm text-gray-400 hover:text-white transition-colors">View All Sales</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </main>
     </div>
 
@@ -507,57 +479,66 @@
     <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] glass-panel border-l border-white/10 z-[70] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
         <div class="p-6 border-b border-white/10 flex justify-between items-center">
             <h2 class="text-xl font-bold flex items-center gap-2">
-                <i class="ri-shopping-bag-line text-accent-purple"></i> Your Cart (2)
+                <i class="ri-shopping-bag-line text-accent-purple"></i> Your Cart (<span id="cart-title-count">0</span>)
             </h2>
             <button class="w-8 h-8 rounded-full bg-dark-800 hover:bg-dark-700 flex items-center justify-center transition-colors" onclick="toggleCart()">
                 <i class="ri-close-line"></i>
             </button>
         </div>
 
-        <div class="flex-grow p-6 overflow-y-auto space-y-6">
-            <!-- Cart Item 1 -->
-            <div class="flex gap-4">
-                <div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 border border-white/5">
-                    <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover">
-                </div>
-                <div class="flex-grow flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-medium text-sm line-clamp-2">Abstract 3D Shape Pack Vol.1</h4>
-                        <p class="text-xs text-gray-500 mt-1">Standard License</p>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold">$24.00</span>
-                        <button class="text-gray-500 hover:text-red-400 text-sm transition-colors">Remove</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cart Item 2 -->
-            <div class="flex gap-4">
-                <div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 border border-white/5">
-                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover">
-                </div>
-                <div class="flex-grow flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-medium text-sm line-clamp-2">Neon Grotesk Font Family</h4>
-                        <p class="text-xs text-gray-500 mt-1">Standard License</p>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold">$15.00</span>
-                        <button class="text-gray-500 hover:text-red-400 text-sm transition-colors">Remove</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="flex-grow p-6 overflow-y-auto space-y-6" id="cart-items-container">
+            <div id="empty-cart-msg" class="text-center text-gray-500 mt-10">Your cart is empty.</div></div>
 
         <div class="p-6 border-t border-white/10 bg-dark-900/50">
             <div class="flex justify-between items-center mb-6">
                 <span class="text-gray-400">Total</span>
-                <span class="text-2xl font-bold">$39.00</span>
+                <span id="cart-total-price" class="text-2xl font-bold">$0.00</span>
             </div>
             <button class="w-full bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)]">
                 Checkout Securely
             </button>
+        </div>
+    </div>
+
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[80] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl p-8 mx-4 transform scale-95 transition-transform duration-300 relative">
+            <button class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors" onclick="toggleAddProductModal()">
+                <i class="ri-close-line text-2xl"></i>
+            </button>
+            <h2 class="text-2xl font-bold mb-6">Add New Product</h2>
+
+            <form onsubmit="event.preventDefault(); alert('In a full full-stack application, this form would send data to the backend database via a POST request.'); toggleAddProductModal();" class="space-y-6">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Product Title</label>
+                    <input type="text" class="w-full bg-dark-900 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-accent-purple" placeholder="e.g., Abstract 3D Shapes">
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Price ($)</label>
+                        <input type="number" class="w-full bg-dark-900 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-accent-purple" placeholder="24.00">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Category</label>
+                        <select class="w-full bg-dark-900 border border-white/10 rounded-xl py-3 px-4 text-white focus:outline-none focus:border-accent-purple">
+                            <option>3D Assets</option>
+                            <option>Typography</option>
+                            <option>Mockups</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Upload Files</label>
+                    <div class="border-2 border-dashed border-white/10 rounded-xl p-8 text-center bg-dark-900/50 hover:bg-dark-900 hover:border-accent-purple/50 transition-colors cursor-pointer">
+                        <i class="ri-upload-cloud-2-line text-4xl text-gray-500 mb-2"></i>
+                        <p class="text-gray-400">Drag and drop your ZIP files here</p>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-accent-purple to-accent-cyan hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)]">
+                    Save Product
+                </button>
+            </form>
         </div>
     </div>
 

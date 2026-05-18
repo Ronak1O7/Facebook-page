@@ -166,31 +166,10 @@ nav.scrolled {
     opacity: 1;
 }
 
-/* Hide scrollbar for category pills */
 .hide-scrollbar::-webkit-scrollbar {
     display: none;
 }
 .hide-scrollbar {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
-}
-
-/* Staggered animation for product cards */
-.product-card {
-    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    opacity: 0;
-}
-
-.product-card:nth-child(1) { animation-delay: 100ms; }
-.product-card:nth-child(2) { animation-delay: 200ms; }
-.product-card:nth-child(3) { animation-delay: 300ms; }
-.product-card:nth-child(4) { animation-delay: 400ms; }
-.product-card:nth-child(5) { animation-delay: 500ms; }
-
-/* Line Clamp for product titles */
-.line-clamp-1 {
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
